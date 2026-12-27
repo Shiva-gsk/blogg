@@ -1,0 +1,75 @@
+# Change repo to your GitHub username/repository
+backend:
+  name: github
+  repo: Shiva-gsk/blogg
+  branch: main
+
+media_folder: static/images
+public_folder: /images
+
+collections:
+  - name: systems
+    label: Systems
+    folder: content/systems
+    create: true
+    extension: md
+    format: toml-frontmatter
+    slug: '{{slug}}'
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, type: date, format: YYYY-MM-DD }
+      - { name: draft, label: Draft, widget: boolean, default: true }
+      - { name: description, label: Description, widget: string, required: false }
+      - { name: body, label: Body, widget: markdown }
+  - name: inference
+    label: Inference
+    folder: content/inference
+    create: true
+    extension: md
+    format: toml-frontmatter
+    slug: '{{slug}}'
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, type: date, format: YYYY-MM-DD }
+      - { name: draft, label: Draft, widget: boolean, default: true }
+      - { name: description, label: Description, widget: string, required: false }
+      - { name: body, label: Body, widget: markdown }
+  - name: distributed
+    label: Distributed
+    folder: content/distributed
+    create: true
+    extension: md
+    format: toml-frontmatter
+    slug: '{{slug}}'
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, type: date, format: YYYY-MM-DD }
+      - { name: draft, label: Draft, widget: boolean, default: true }
+      - { name: description, label: Description, widget: string, required: false }
+      - { name: body, label: Body, widget: markdown }
+  - name: ml
+    label: Machine Learning
+    folder: content/ml
+    create: true
+    extension: md
+    format: toml-frontmatter
+    slug: '{{slug}}'
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, type: date, format: YYYY-MM-DD }
+      - { name: draft, label: Draft, widget: boolean, default: true }
+      - { name: description, label: Description, widget: string, required: false }
+      - { name: body, label: Body, widget: markdown }
+  - name: security
+    label: Security
+    folder: content/security
+    create: true
+    extension: md
+    format: toml-frontmatter
+    slug: '{{slug}}'
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, type: date, format: YYYY-MM-DD }
+      - { name: draft, label: Draft, widget: boolean, default: true }
+      - { name: description, label: Description, widget: string, required: false }
+      - { name: body, label: Body, widget: markdown }
