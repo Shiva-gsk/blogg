@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}tags — {{ config.title }}{% endblock title %}
+
+{% block content %}
+<p class="breadcrumb">
+  <a href="{{ config.base_url }}">~</a> / tags
+</p>
+
+<header class="section-header">
+  <h1>tags/</h1>
+  <p>All topics across directories.</p>
+</header>
+
+{% if terms | length > 0 %}
+  <div class="tag-grid">
+    {% for term in terms %}
+      <a class="tag-pill" href="{{ term.permalink }}">
+        #{{ term.name }} <span>{{ term.pages | length }}</span>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="empty-state">No tags yet.</p>
+{% endif %}
+{% endblock content %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="intro">
+  <h1>~/{{ config.title }}</h1>
+  <p>{{ config.extra.subtitle }}</p>
+</section>
+
+<section class="home-block">
+  <h2 class="block-label">
+    <span>directories</span>
+    <span>{{ config.extra.sections_order | length }}</span>
+  </h2>
+  <ul class="dir-list">
+    {% for sec_path in config.extra.sections_order %}
+      {% set sec = get_section(path=sec_path) %}
+      <li class="dir-item">
+        <a href="{{ sec.permalink }}">
+          <span class="dir-name">{{ sec.title | lower }}/</span>
+          <span class="dir-desc">{{ sec.description | default(value="") }}</span>
+          <span class="dir-count">{{ sec.pages | length }}</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% set recent_pages = section.pages | default(value=[]) %}
+
+<section class="home-block">
+  <h2 class="block-label">
+    <span>recent</span>
+    <span>{{ recent_pages | length }}</span>
+  </h2>
+  {% if recent_pages | length > 0 %}
+    <ul class="post-list">
+      {% for post in recent_pages %}
+        {% if loop.index0 < 12 %}
+          {% if post.components | length > 1 %}
+            <li class="post-item">
+              <a href="{{ post.permalink }}">
+                <span class="post-date">{% if post.date %}{{ post.date | date(format="%Y-%m-%d") }}{% endif %}</span>
+                <span class="post-title">{{ post.title }}</span>
+                <span class="post-section">{{ post.components | first }}/</span>
+              </a>
+            </li>
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty-state">No entries yet.</p>
+  {% endif %}
+</section>
+{% endblock content %}

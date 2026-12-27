@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}404 — {{ config.title }}{% endblock title %}
+
+{% block content %}
+<section class="intro">
+  <h1>404</h1>
+  <p>This path does not exist. <a href="{{ config.base_url }}" style="color: var(--fg-bright); text-decoration: underline;">Return home</a>.</p>
+</section>
+{% endblock content %}

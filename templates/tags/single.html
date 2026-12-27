@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}#{{ term.name }} — {{ config.title }}{% endblock title %}
+
+{% block content %}
+<p class="breadcrumb">
+  <a href="{{ config.base_url }}">~</a> / <a href="{{ get_url(path='tags/') }}">tags</a> / {{ term.name }}
+</p>
+
+<header class="section-header">
+  <h1>#{{ term.name }}</h1>
+  <p>{{ term.pages | length }} {% if term.pages | length == 1 %}entry{% else %}entries{% endif %}.</p>
+</header>
+
+<ul class="post-list">
+  {% for post in term.pages %}
+    <li class="post-item">
+      <a href="{{ post.permalink }}">
+        <span class="post-date">{% if post.date %}{{ post.date | date(format="%Y-%m-%d") }}{% endif %}</span>
+        <span class="post-title">{{ post.title }}</span>
+        <span class="post-section">{% if post.components | length > 1 %}{{ post.components | first }}/{% endif %}</span>
+      </a>
+    </li>
+  {% endfor %}
+</ul>
+{% endblock content %}

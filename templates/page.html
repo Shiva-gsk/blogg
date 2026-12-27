@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+
+{% block content %}
+<p class="breadcrumb">
+  <a href="{{ config.base_url }}">~</a>
+  {% if page.components | length > 1 %}
+    {% set sec_slug = page.components | first %}
+    / <a href="{{ get_url(path='@/' ~ sec_slug ~ '/_index.md') }}">{{ sec_slug }}</a>
+  {% endif %}
+  / {{ page.slug }}
+</p>
+
+<article>
+  <header class="article-header">
+    <h1>{{ page.title }}</h1>
+    <div class="article-meta">
+      {% if page.date %}
+        <time datetime="{{ page.date }}">{{ page.date | date(format="%Y-%m-%d") }}</time>
+      {% endif %}
+      <span>{{ page.reading_time }} min read</span>
+      {% if page.components | length > 1 %}
+        <span>{{ page.components | first }}/</span>
+      {% endif %}
+    </div>
+    {% if page.taxonomies.tags %}
+      <div class="article-tags">
+        {% for tag in page.taxonomies.tags %}
+          <a class="tag" href="{{ get_taxonomy_url(kind='tags', name=tag) }}">#{{ tag }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </header>
+
+  <div class="prose">
+    {{ page.content | safe }}
+  </div>
+
+  {% if page.lower or page.higher %}
+    <nav class="article-nav" aria-label="Post navigation">
+      {% if page.lower %}
+        <a href="{{ page.lower.permalink }}">&larr; {{ page.lower.title }}</a>
+      {% endif %}
+      {% if page.higher %}
+        <a class="article-nav-next" href="{{ page.higher.permalink }}">{{ page.higher.title }} &rarr;</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+</article>
+{% endblock content %}

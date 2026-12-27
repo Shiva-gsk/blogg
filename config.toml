@@ -1,0 +1,42 @@
+base_url = "https://example.com"
+title = "void"
+description = "Notes on systems, inference, compilers, and hardware."
+default_language = "en"
+compile_sass = false
+build_search_index = false
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+
+taxonomies = [
+  { name = "tags", feed = true }
+]
+
+[markdown]
+smart_punctuation = true
+
+[markdown.highlighting]
+theme = "github-dark"
+
+[extra]
+author = "shiva"
+subtitle = "Systems, inference, compilers, and low-level hardware."
+nav = [
+  { name = "systems", path = "@/systems/_index.md" },
+  { name = "inference", path = "@/inference/_index.md" },
+  { name = "compilers", path = "@/compilers/_index.md" },
+  { name = "hardware", path = "@/hardware/_index.md" },
+  { name = "notes", path = "@/notes/_index.md" },
+  { name = "about", path = "@/about/_index.md" },
+]
+sections_order = [
+  "systems/_index.md",
+  "inference/_index.md",
+  "compilers/_index.md",
+  "hardware/_index.md",
+  "notes/_index.md",
+]
+footer_links = [
+  { name = "atom", url = "/atom.xml" },
+  { name = "tags", url = "/tags/" },
+  { name = "github", url = "https://github.com/" },
+]

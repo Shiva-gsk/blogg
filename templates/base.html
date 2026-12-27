@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="{{ config.default_language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+  <link rel="stylesheet" href="{{ get_url(path='css/void.css') }}">
+  {% if config.generate_feeds %}
+  <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml') }}">
+  {% endif %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ config.base_url }}">{{ config.title }}<span class="brand-dot">.</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        {% for item in config.extra.nav %}
+          {% set target_url = get_url(path=item.path) %}
+          {% set is_active = false %}
+          {% if current_url is defined %}
+            {% if current_url is starting_with(pat=target_url) %}
+              {% set is_active = true %}
+            {% endif %}
+          {% endif %}
+          <a href="{{ target_url }}"{% if is_active %} class="active"{% endif %}>{{ item.name }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      {% block content %}{% endblock content %}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>{{ config.extra.author }} &middot; {{ now() | date(format="%Y") }}</span>
+      <div class="footer-links">
+        {% for link in config.extra.footer_links %}
+          {% if link.url is starting_with(pat="http") %}
+            <a href="{{ link.url }}" rel="noopener noreferrer">{{ link.name }}</a>
+          {% else %}
+            <a href="{{ get_url(path=link.url) }}">{{ link.name }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
