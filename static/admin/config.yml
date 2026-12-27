@@ -2,7 +2,7 @@
 backend:
   name: github
   repo: Shiva-gsk/blogg
-  branch: main
+  branch: master
 
 media_folder: static/images
 public_folder: /images
